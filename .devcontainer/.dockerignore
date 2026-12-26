@@ -1,0 +1,4 @@
+# Ignore file for devcontainer docker image
+# OS / editor junk
+.DS_Store
+*.swp

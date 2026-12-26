@@ -1,0 +1,24 @@
+# Sensitive
+*.passwd
+*.no-git.*
+.env
+
+# secrets directories
+secrets/*
+
+## Allow Git to traverse directories
+!secrets/
+!secrets/.gitkeep
+
+# Editors
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+
+# Hugo Files
+/public/
+/resources/_gen/
+/assets/jsconfig.json
+hugo_stats.json
+/.hugo_build.lock
