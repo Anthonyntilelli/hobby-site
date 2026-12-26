@@ -14,7 +14,17 @@ Hugo based website for Hobbies using github pages.
 
 ## Description
 
-FIXME: LONG DESCRIPTION
+A Hugo bases hobby site, that is hosted on GitHub pages on [hobby.tilelli.me](hobby.tilelli.me).
+Site will explore various hobbies, such as as Skiing, improv, technology and camera/photo.
+The site is designed as a process journal, not a portfolio and not a brand site.
+Comment section is powered by Giscus.
+
+_If there are any issue with site, please open an issue._
+
+### Notes
+
+Giscus is not active yet.
+GitHub pages is not active yet.
 
 ### License Note
 
@@ -35,8 +45,9 @@ committing sensitive values to git.
 - `.devcontainer` - config for the dev container.
 - `.vscode` - config and hints for the vscode editor.
 - `.github` - GitHub related files.
-- `secrets/` - holds most secrets for the project; most files in this directory
+- `secrets` - holds most secrets for the project; most files in this directory
   will be ignored by git.
+- `site` - location of the hugo based hobby site
 
 ## Pre-commit
 

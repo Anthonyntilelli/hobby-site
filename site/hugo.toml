@@ -1,0 +1,15 @@
+baseURL = 'hobby.tilelli.me/'
+locale = 'en-us'
+title = 'Field Notes: From Mountain Top to Stage'
+copyright = "© 2026 Anthony Tilelli"
+enableRobotsTXT = true
+# theme=
+
+[taxonomies]
+  category = "categories"
+  tag      = "tags"
+
+[params]
+  description = "Hobby notes and posts on skiing, improv, cameras, and builds.  Nothing is for sale or charged for."
+  author      = "Anthony Tilelli"
+  repo_url    = "github.com/Anthonyntilelli/hobby-site"
