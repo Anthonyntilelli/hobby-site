@@ -34,6 +34,6 @@ repos:
     - id: hugo-smoke-test
       name: Hugo Smoke Test
       entry: hugo
-      args: ["--source", "site", "--gc", "--destination", "/tmp/hugo-build"]
+      args: ["--source", "site", "-D", "--gc", "--destination", "/tmp/hugo-build"]
       language: system
       pass_filenames: false
