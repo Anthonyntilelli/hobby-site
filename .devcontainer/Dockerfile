@@ -27,10 +27,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Install hugo v0.173.1
-RUN wget https://github.com/gohugoio/hugo/releases/download/v0.173.1/hugo_0.173.1_linux-amd64.deb && \
-    echo 'b3e0fe7eb335d543c22eda01a6c47d8feacf014747f44259fb77aab12d4f1125  hugo_0.173.1_linux-amd64.deb' | sha256sum --check && \
-    apt-get install -y ./hugo_0.173.1_linux-amd64.deb && \
-    rm hugo_0.173.1_linux-amd64.deb
+RUN wget https://github.com/gohugoio/hugo/releases/download/v0.173.1/hugo_0.173.2_linux-amd64.deb && \
+    echo '4d0bbdb7f0ba1a5909964089bd7b610e351005e9a153034be3be644cba34c9c6  hugo_0.173.1_linux-amd64.deb' | sha256sum --check && \
+    apt-get install -y ./hugo_0.173.2_linux-amd64.deb && \
+    rm hugo_0.173.2_linux-amd64.deb
 
 # Switch to vscode user for uv and tools installation
 RUN useradd -ms /bin/bash vscode && \

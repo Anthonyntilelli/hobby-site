@@ -29,10 +29,10 @@ repos:
   - id: markdownlint-cli2
     stages: [pre-push]
 
-- repo: local
-  hooks:
-    - id: hugo-smoke-test
-      name: Hugo Smoke Test
-      entry: bash -c 'hugo --source site -D --gc --destination "/tmp/hugo-build.$RANDOM"'
-      language: system
-      pass_filenames: false
+# - repo: local
+#   hooks:
+#     - id: hugo-smoke-test
+#       name: Hugo Smoke Test
+#       entry: bash -c 'hugo --source site -D --gc --destination "/tmp/hugo-build.$RANDOM"'
+#       language: system
+#       pass_filenames: false

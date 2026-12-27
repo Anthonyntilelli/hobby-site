@@ -7,7 +7,8 @@ title = 'First_post'
 author = 'Anthony Tilelli'
 tags = ["milestone"]
 categories = ["tech"]
+comment = false
 +++
 
-
 This is the first post!!
+There should be no comments on this page.

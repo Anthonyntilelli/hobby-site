@@ -1,10 +1,19 @@
 baseURL = 'hobby.tilelli.me/'
 locale = 'en-us'
 label = "English"
+hasCJKLanguage = false # whether to include Chinese/Japanese/Korean
 title = 'Field Notes: From Mountain Top to Stage'
 copyright = "© 2027 Anthony Tilelli"
 enableRobotsTXT = true
+enableGitInfo = true
+enableEmoji = true
 theme = "github.com/dillonzq/LoveIt"
+
+# Pagination config
+[pagination]
+  disableAliases = false
+  pagerSize = 5
+  path = "page"
 
 [taxonomies]
   category = "categories"
@@ -48,8 +57,115 @@ theme = "github.com/dillonzq/LoveIt"
     noClasses = false
 
 [params]
+  defaultTheme = "auto"
+  fingerprint = "sha256"
+   description = "Hobby notes and posts on skiing, improv, cameras, and builds.  Nothing is for sale or charged for."
+   gitRepo = "github.com/Anthonyntilelli/hobby-site"
 
-[params.content]
-  author      = "Anthony Tilelli"
-description = "Hobby notes and posts on skiing, improv, cameras, and builds.  Nothing is for sale or charged for."
-  repo_url    = "github.com/Anthonyntilelli/hobby-site"
+# Author config
+  [params.author]
+    name = "Anthony Tilelli"
+    email = "Anthony+hobby@Tilelli.me"
+    link = ""
+    # LoveIt NEW | 0.4.2 author avatar shown in the post meta instead of the user icon (path under "static/" or "assets/", or URL)
+    avatar = ""
+    # LoveIt NEW | 0.4.3 profile URLs of the author in the structured data (JSON-LD), such as GitHub, LinkedIn or Mastodon
+    sameAs = ["https://github.com/Anthonyntilelli"]
+    # LoveIt NEW | 0.4.5 other name of the author in the structured data (JSON-LD), such as a nickname
+    alternateName = "Tony"
+
+  # Header config
+  [params.header]
+    desktopMode = "fixed"
+    mobileMode = "auto"
+    [params.header.title]
+      # URL of the LOGO
+      logo = ""  # TODO
+      # you can add extra information before the name (HTML format is supported), such as icons
+      pre = "📝"
+      # you can add extra information after the name (HTML format is supported), such as icons
+      post = ""
+      # LoveIt NEW | 0.2.5 whether to use typeit animation for title name
+      typeit = true
+
+  # Footer config
+  [params.footer]
+    enable = true
+    custom = '' # Custom content (HTML format is supported)
+    hugo = false # whether to show Hugo and theme info
+    # Whether to show copyright info
+    copyright = true
+    # Whether to show the author
+    author = true
+    # Site creation time
+    since = 2027
+    # license info (HTML format is supported)
+    license = ""
+
+
+  # Section config
+  [params.section]
+    # number of pages listed on each section page
+    paginate = 20
+    # date format (month and day)
+    dateFormat = "01-02"
+    # number of RSS items
+    rss = 10
+
+  # List Section
+  [params.list]
+    # number of pages listed on each list page
+    paginate = 20
+    # date format (month and day)
+    dateFormat = "01-02"
+    # number of RSS items
+    rss = 10
+
+# Search config
+  [params.search]
+    enable = true
+    type = "fuse" # ["fuse" or "pagefind"]
+    # max index length of the chunked content
+    contentLength = 4000
+    # placeholder of the search bar
+    placeholder = ""
+    # LoveIt NEW | 0.2.1 max number of results length
+    maxResultLength = 10
+    # LoveIt NEW | 0.2.3 snippet length of the result
+    snippetLength = 30
+    # LoveIt NEW | 0.2.1 HTML tag name of the highlight part in results
+    highlightTag = "em"
+    # LoveIt NEW | 0.2.4 whether to use the absolute URL based on the baseURL in search index
+    absoluteURL = false
+    [params.search.fuse]
+      isCaseSensitive = false
+      minMatchCharLength = 2
+      findAllMatches = false
+      location = 0
+      threshold = 0.3
+      distance = 100
+      ignoreLocation = true # LoveIt CHANGED | 0.4.3 match anywhere in the content
+    # LoveIt NEW | 0.4.0 Pagefind config
+    [params.search.pagefind]
+      # directory of the Pagefind index, relative to the baseURL
+      basePath = "/_pagefind/"
+
+
+
+# giscus
+[params.page.comment]
+  enable = true
+  type = "giscus"
+  [params.page.comment.giscus]
+    repo = "Anthonyntilelli/hobby-site"
+    repoId = "R_kgDOWi4kPA"        # from giscus.app
+    category = "site_comments"   # or "Comments" — must be a Discussion category
+    categoryId = "DIC_kwDOWi4kPM4DOgO8"   # from giscus.app
+    lang = ""                    # empty = follows theme i18n
+    mapping = "pathname"
+    reactionsEnabled = "1"
+    emitMetadata = "0"
+    inputPosition = "bottom"
+    lazyLoading = false
+    lightTheme = "light"
+    darkTheme = "dark"
