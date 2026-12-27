@@ -77,5 +77,3 @@ Pre-commit expects a secrets.baseline to be generated.
 - Anthony Tilelli
 
 ## Thank you
-
-- [Hugo Pre-commit](https://support.tools/hugo-blog-precommit-config/)

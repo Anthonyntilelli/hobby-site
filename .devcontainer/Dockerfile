@@ -11,15 +11,11 @@ RUN apt-get update && apt-get install -y locales && rm -rf /var/lib/apt/lists/* 
 ENV LANG=en_US.utf8
 
 # Install Tools
-# gpg        -> Needed for signed commits
-# libatomic1 -> Needed for pre-commit markdownlint-cli2
-# jpegoptim  -> Needed for pre-commit image optimization
-# optipng    -> Needed for pre-commit image optimization
+# gpg          -> Needed for signed commits
+# libatomic1   -> Needed for pre-commit markdownlint-cli2
 RUN apt-get update && apt-get install -y --no-install-recommends \
     gpg \
     libatomic1 \
-    jpegoptim \
-    optipng \
     git \
     wget \
     sudo \
