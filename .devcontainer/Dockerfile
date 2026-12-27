@@ -20,6 +20,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     wget \
     sudo \
     vim \
+    openssh-client \
+    golang \
     bash-completion \
     ca-certificates \
     && rm -rf /var/lib/apt/lists/*
