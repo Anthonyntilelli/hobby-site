@@ -33,7 +33,6 @@ repos:
   hooks:
     - id: hugo-smoke-test
       name: Hugo Smoke Test
-      entry: hugo
-      args: ["--source", "site", "-D", "--gc", "--destination", "/tmp/hugo-build"]
+      entry: bash -c 'hugo --source site -D --gc --destination "/tmp/hugo-build.$RANDOM"'
       language: system
       pass_filenames: false
