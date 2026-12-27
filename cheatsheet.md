@@ -2,6 +2,13 @@
 
 Common commands to remember
 
+## Git
+
+```bash
+# Clean git and remove untracked
+git clean -fdx
+```
+
 ## uv Package Manager
 
 ```bash
