@@ -24,6 +24,7 @@ _If there are any issue with site, please open an issue._
 ### Notes
 
 Giscus is not active yet.
+
 GitHub pages is not active yet.
 
 ### License Note
@@ -31,6 +32,8 @@ GitHub pages is not active yet.
 The code in this repository is licensed under the Apache License, Version 2.0 (see LICENSE).
 All written content, photographs, and video on hobby.tilelli.me are copyrighted 2026 Anthony Tilelli,
 are not covered by that license, and are all rights reserved.
+
+I will attempt to make appropriate copyrights making in each document.
 
 ## Secrets
 
@@ -57,9 +60,10 @@ Pre-commit is active by default in the devcontainer.
 ### Init Secrets in Pre-Commit
 
 Pre-commit expects a secrets.baseline to be generated.
-Run `detect-secrets scan > .secrets.baseline` to init secrets.
-Run `detect-secrets audit .secrets.baseline` to audit found secrets
-Finally, run `git add .secrets.baseline`
+
+1. Run `detect-secrets scan > .secrets.baseline` to init secrets.
+2. Run `detect-secrets audit .secrets.baseline` to audit found secrets.
+3. Run `git add .secrets.baseline`  to add the file to git.
 
 ## Code Standards
 

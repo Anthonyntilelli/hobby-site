@@ -1,4 +1,6 @@
 +++
+<!-- SPDX-FileCopyrightText: 2027 Anthony Tilelli --->
+<!-- SPDX-License-Identifier: "CC-BY-4.0" --->
 date = '{{ .Date }}'
 draft = true
 title = '{{ replace .File.ContentBaseName "-" " " | title }}'
