@@ -1,0 +1,100 @@
+baseURL = 'hobby.tilelli.me/'
+locale = 'en-us'
+label = "English"
+hasCJKLanguage = false # whether to include Chinese/Japanese/Korean
+title = 'Field Notes: From Mountain Top to Stage'
+copyright = "© 2027 Anthony Tilelli"
+enableRobotsTXT = true
+enableGitInfo = true
+enableEmoji = true
+theme = "github.com/dillonzq/LoveIt"
+
+# Pagination config
+[pagination]
+  disableAliases = false
+  pagerSize = 5
+  path = "page"
+
+[taxonomies]
+  category = "categories"
+  tag      = "tags"
+
+# Menu config
+[menu]
+  [[menu.main]]
+    weight = 1
+    identifier = "posts"
+    # you can add extra information before the name (HTML format is supported), such as icons
+    pre = ""
+    # you can add extra information after the name (HTML format is supported), such as icons
+    post = ""
+    name = "Posts"
+    url = "/posts/"
+    # title will be shown when you hover on this menu link
+    title = ""
+  [[menu.main]]
+    weight = 2
+    identifier = "tags"
+    pre = ""
+    post = ""
+    name = "Tags"
+    url = "/tags/"
+    title = ""
+  [[menu.main]]
+    weight = 3
+    identifier = "categories"
+    pre = ""
+    post = ""
+    name = "Categories"
+    url = "/categories/"
+    title = ""
+
+# Markup related config in Hugo
+  [markup]
+    # Syntax Highlighting
+    [markup.highlight]
+      codeFences = true
+      guessSyntax = true
+      lineNos = true
+      lineNumbersInTable = true
+      # false is a necessary configuration
+      # (https://github.com/dillonzq/LoveIt/issues/158)
+      noClasses = false
+    # Goldmark is from Hugo 0.60 the default library used for Markdown
+    [markup.goldmark]
+      [markup.goldmark.extensions]
+        definitionList = true
+        footnote = true
+        linkify = true
+        strikethrough = true
+        table = true
+        taskList = true
+        typographer = true
+      [markup.goldmark.renderer]
+        # whether to use HTML tags directly in the document
+        unsafe = true
+    # Table Of Contents settings
+    [markup.tableOfContents]
+      startLevel = 2
+      endLevel = 6
+
+# Sitemap config
+  [sitemap]
+    changefreq = "weekly"
+    filename = "sitemap.xml"
+    priority = 0.5
+
+# Permalinks config
+  [Permalinks]
+    # posts = ":year/:month/:contentbasename"
+    posts = ":contentbasename"
+
+
+# Options to make hugo output files
+[outputs]
+  # LoveIt CHANGED | 0.4.2
+  home = ["HTML", "RSS", "JSON"]
+  # "markdown" is the output format built into Hugo for the .md version of a page
+  page = ["HTML", "markdown"]
+  section = ["HTML", "RSS"]
+  taxonomy = ["HTML"]
