@@ -1,6 +1,7 @@
 ---
 minimum_pre_commit_version: 4.7.0
 repos:
+# Checks runs in default stages.
 - repo: https://github.com/pre-commit/pre-commit-hooks
   rev: v6.0.0
   hooks:
@@ -23,16 +24,19 @@ repos:
   - id: detect-secrets
     args: ['--baseline', '.secrets.baseline']
 
+- repo: local
+  hooks:
+    - id: image-metadata-warning
+      name: Image metadata management (not implemented)
+      entry: bash -c 'echo "Warning image meta-data management tool not implemented yet" >&2'
+      language: system
+      always_run: true          # run even when no files matched
+      pass_filenames: false     # no point appending file paths to echo
+      verbose: true             # show output even though the hook passes
+
+# Checks runs only in pre-push stage.
 - repo: https://github.com/DavidAnson/markdownlint-cli2
   rev: v0.25.0
   hooks:
   - id: markdownlint-cli2
     stages: [pre-push]
-
-# - repo: local
-#   hooks:
-#     - id: hugo-smoke-test
-#       name: Hugo Smoke Test
-#       entry: bash -c 'hugo --source site -D --gc --destination "/tmp/hugo-build.$RANDOM"'
-#       language: system
-#       pass_filenames: false

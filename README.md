@@ -29,9 +29,11 @@ GitHub pages is not active yet.
 
 ### License Note
 
-The code in this repository is licensed under the Apache License, Version 2.0 (see LICENSE).
-All written content, photographs, and video on hobby.tilelli.me are copyrighted 2026 Anthony Tilelli,
-are not covered by that license, and are all rights reserved.
+The code in this repository is licensed under the
+Apache License, Version 2.0 (see LICENSE).
+All written content, photographs, and video on hobby.tilelli.me are
+copyrighted ny "2026 Anthony Tilelli" are not covered by that
+license, and are all rights reserved.
 
 I will attempt to make appropriate copyrights making in each document.
 
