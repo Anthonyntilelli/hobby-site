@@ -1,5 +1,6 @@
 ---
 minimum_pre_commit_version: 4.7.0
+default_install_hook_types: [pre-commit, pre-push, commit-msg]
 repos:
 - repo: https://github.com/pre-commit/pre-commit-hooks
   rev: v6.0.0
