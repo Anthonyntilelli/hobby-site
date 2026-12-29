@@ -9,7 +9,7 @@ Common commands to remember
 git clean -fdx
 ```
 
-## uv Package Manager
+## UV Package Manager
 
 ```bash
 # Check uv version
@@ -19,7 +19,7 @@ uv --version
 uv self update
 ```
 
-## Pre-commit Hooks
+## Pre-Commit Hooks
 
 ```bash
 # Run pre-commit on all files
@@ -54,7 +54,7 @@ openssl verify -CAfile path/to/ca.cert.pem cert.pem
 openssl x509 -enddate -noout -in cert.pem
 ```
 
-## SSH and Key Management
+## OpenSSH
 
 ```bash
 ssh-keyscan node.example.me >> ~/.ssh/known_hosts

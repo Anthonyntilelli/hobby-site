@@ -11,5 +11,5 @@ categories = ["ski"] # , improv, tech, other
 comment = true
 +++
 
-This link is broken [brokenLink](http://slsd.wdwedwdwa234.com)
+This link is [broken](http://slsd.wdwedwdwa234.com)
 There should be comments on this page.

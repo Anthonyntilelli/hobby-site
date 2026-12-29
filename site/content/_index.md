@@ -11,12 +11,4 @@ categories = [] # ski, improv, tech, other
 comment = false # Controls comment section
 +++
 
-# Start
-
-I like pie.
-
-Grammar be bad.
-
-misspelled work is colidescope.
-
-<a href="https://www.w3schools.com">Visit W3Schools</a>
+Here is the homepage information.
