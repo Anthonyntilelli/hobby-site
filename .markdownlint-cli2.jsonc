@@ -1,4 +1,3 @@
 {
-    "ignores": ["LICENSE.md", "LICENSE"],
-    "config": { "default": true }
+    "ignores": ["LICENSE"]
 }

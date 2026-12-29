@@ -14,17 +14,17 @@ Hugo based website for Hobbies using GitHub pages.
 
 ## Description
 
-A Hugo bases hobby site, that is hosted on GitHub pages on [hobby.Tilelli.me](https://hobby.Tilelli.me).
-Site will explore various hobbies, such as Skiing, improv, technology and camera/photo.
-The site is designed as a process journal, not a portfolio and not a brand site.
-Comment section is powered by Giscus.
+A Hugo bases hobby site, that is hosted on GitHub pages on
+[hobby.Tilelli.me](https://hobby.Tilelli.me). Site will
+explore various hobbies, such as Skiing, improv, technology and camera/photo.
+The site is designed as a process journal, not a portfolio and
+not a brand site. Comment section is powered by Giscus.
 
 _If there are any issue with site, please open an issue._
 
 ### Notes
 
 Giscus is not active yet.
-
 GitHub pages is not active yet.
 
 ### License Note
