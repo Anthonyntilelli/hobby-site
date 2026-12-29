@@ -1,0 +1,299 @@
+[params]
+  defaultTheme = "auto"
+  fingerprint = "sha256"
+   description = "Hobby notes and posts on skiing, improv, cameras, and builds. Photography Services are not charged or for sale."
+   gitRepo = "github.com/Anthonyntilelli/hobby-site"
+
+# Author config
+  [params.author]
+    name = "Anthony Tilelli"
+    email = "Anthony+hobby@Tilelli.me"
+    link = ""
+    # LoveIt NEW | 0.4.2 author avatar shown in the post meta instead of the user icon (path under "static/" or "assets/", or URL)
+    avatar = ""
+    # LoveIt NEW | 0.4.3 profile URLs of the author in the structured data (JSON-LD), such as GitHub, LinkedIn or Mastodon
+    sameAs = ["https://github.com/Anthonyntilelli"]
+    # LoveIt NEW | 0.4.5 other name of the author in the structured data (JSON-LD), such as a nickname
+    alternateName = "Tony"
+
+# Header config
+  [params.header]
+    desktopMode = "fixed"
+    mobileMode = "auto"
+    [params.header.title]
+      # URL of the LOGO
+      logo = ""  # TODO
+      # you can add extra information before the name (HTML format is supported), such as icons
+      pre = "📝"
+      # you can add extra information after the name (HTML format is supported), such as icons
+      post = ""
+      # LoveIt NEW | 0.2.5 whether to use typeit animation for title name
+      typeit = true
+
+  # Footer config
+  [params.footer]
+    enable = true
+    custom = '' # Custom content (HTML format is supported)
+    hugo = false # whether to show Hugo and theme info
+    # Whether to show copyright info
+    copyright = true
+    # Whether to show the author
+    author = true
+    # Site creation time
+    since = 2027
+    # license info (HTML format is supported)
+    license = ""
+
+
+  # Section config
+  [params.section]
+    # number of pages listed on each section page
+    paginate = 20
+    # date format (month and day)
+    dateFormat = "01-02"
+    # number of RSS items
+    rss = 10
+
+  # List Section
+  [params.list]
+    # number of pages listed on each list page
+    paginate = 20
+    # date format (month and day)
+    dateFormat = "01-02"
+    # number of RSS items
+    rss = 10
+
+# Search config
+  [params.search]
+    enable = true
+    type = "fuse" # ["fuse" or "pagefind"]
+    # max index length of the chunked content
+    contentLength = 4000
+    # placeholder of the search bar
+    placeholder = ""
+    # LoveIt NEW | 0.2.1 max number of results length
+    maxResultLength = 10
+    # LoveIt NEW | 0.2.3 snippet length of the result
+    snippetLength = 30
+    # LoveIt NEW | 0.2.1 HTML tag name of the highlight part in results
+    highlightTag = "em"
+    # LoveIt NEW | 0.2.4 whether to use the absolute URL based on the baseURL in search index
+    absoluteURL = false
+    [params.search.fuse]
+      isCaseSensitive = false
+      minMatchCharLength = 2
+      findAllMatches = false
+      location = 0
+      threshold = 0.3
+      distance = 100
+      ignoreLocation = true # LoveIt CHANGED | 0.4.3 match anywhere in the content
+    # LoveIt NEW | 0.4.0 Pagefind config
+    [params.search.pagefind]
+      # directory of the Pagefind index, relative to the baseURL
+      basePath = "/_pagefind/"
+
+# Comment Config
+  [params.page.comment]
+    enable = true
+    type = "giscus"
+    [params.page.comment.giscus]
+      repo = "Anthonyntilelli/hobby-site"
+      repoId = "R_kgDOWi4kPA"        # from giscus.app
+      category = "site_comments"   # or "Comments" — must be a Discussion category
+      categoryId = "DIC_kwDOWi4kPM4DOgO8"   # from giscus.app
+      lang = ""                    # empty = follows theme i18n
+      mapping = "pathname"
+      reactionsEnabled = "1"
+      emitMetadata = "0"
+      inputPosition = "bottom"
+      lazyLoading = false
+      lightTheme = "light"
+      darkTheme = "dark"
+
+# Home Config
+  [params.home]
+      rss = 10
+      # Home page profile
+      [params.home.profile]
+        enable = true
+        # Gravatar Email for preferred avatar in home page
+        gravatarEmail = ""
+        # URL of avatar shown in home page
+        avatarURL = ""
+        # LoveIt CHANGED | 0.2.7 title shown in home page (HTML format is supported)
+        title = "Anthony's Field Notes"
+        # subtitle shown in home page (HTML format is supported)
+        subtitle = "Hobby notes and posts on skiing, improv, cameras, and builds."
+        # whether to use typeit animation for subtitle
+        typeit = false
+        # LoveIt NEW | 0.4.0 extra text shown below the subtitle, such as a quote or a short summary (HTML format is supported)
+        extra = "Photography Services are not charged or for sale."
+        # LoveIt NEW | 0.4.0 whether to show the extra text in italic
+        extraItalic = true
+        # LoveIt CHANGED | 0.4.5 whether to show social links,
+        # or a list of the links to show in order, such as ["GitHub", "Email", "RSS"]
+        social = false
+        # LoveIt NEW | 0.2.0 disclaimer (HTML format is supported)
+        disclaimer = ""
+      # Home page posts
+      [params.home.posts]
+        enable = true
+        # number of posts listed on each home page
+        paginate = 6
+
+ # Social config about the author
+  [params.social]
+    GitHub = "https://github.com/Anthonyntilelli"
+    Linkedin = "https://www.linkedin.com/in/anthonytilelli"
+    X = "" # LoveIt NEW | 0.3.1
+    Twitter = "" # LoveIt DEPRECATED | 0.3.1
+    Instagram = ""
+    Facebook = ""
+    Telegram = ""
+    Medium = ""
+    Gitlab = ""
+    Youtubelegacy = ""
+    Youtubecustom = ""
+    Youtubechannel = ""
+    Tumblr = ""
+    Quora = ""
+    Keybase = ""
+    Pinterest = ""
+    Reddit = ""
+    Codepen = ""
+    FreeCodeCamp = ""
+    Bitbucket = ""
+    Stackoverflow = ""
+    Weibo = ""
+    Odnoklassniki = ""
+    VK = ""
+    Flickr = ""
+    Xing = ""
+    Snapchat = ""
+    Soundcloud = ""
+    Spotify = ""
+    Bandcamp = ""
+    Paypal = ""
+    Fivehundredpx = ""
+    Mix = ""
+    Goodreads = ""
+    Lastfm = ""
+    Foursquare = ""
+    Hackernews = ""
+    Kickstarter = ""
+    Patreon = ""
+    Steam = ""
+    Twitch = ""
+    Strava = ""
+    Skype = "" # LoveIt DELETED | 0.4.3
+    Whatsapp = ""
+    Zhihu = ""
+    Douban = ""
+    Wellfound = "" # LoveIt CHANGED | 0.4.3 formerly Angellist, which still works
+    Slideshare = ""
+    Jsfiddle = ""
+    Deviantart = ""
+    Behance = ""
+    Dribbble = ""
+    Wordpress = ""
+    Vine = "" # LoveIt DELETED | 0.4.3
+    Googlescholar = ""
+    Researchgate = ""
+    Mastodon = ""
+    Thingiverse = ""
+    Devto = ""
+    Gitea = ""
+    XMPP = ""
+    Matrix = ""
+    Bilibili = ""
+    Discord = ""
+    DiscordInvite = ""
+    Lichess = ""
+    ORCID = ""
+    Pleroma = ""
+    Kaggle = ""
+    MediaWiki = ""
+    Plume = ""
+    HackTheBox = ""
+    RootMe = ""
+    Malt = "" # LoveIt NEW | 0.3.0
+    TikTok = "" # LoveIt NEW | 0.3.0
+    TryHackMe = "" # LoveIt NEW | 0.3.0
+    Codeberg = "" # LoveIt NEW | 0.3.0
+    HuggingFace = "" # LoveIt NEW | 0.3.1
+    Threads = "" # LoveIt NEW | 0.3.1
+    LeetCode = "" # LoveIt NEW | 0.3.1
+    LeetCodeCN = ""
+    Bluesky = "" # LoveIt NEW | 0.3.1
+    Email = ""
+    Phone = ""
+    RSS = "" # LoveIt NEW | 0.2.0
+
+# Image config
+  [params.image]
+    widths = [480, 768, 1024, 1440, 1920]
+    sizes = ""
+
+# Page global config
+  [params.page]
+    share = []
+    # LoveIt NEW | 0.2.0 Table of the contents config
+    [params.page.toc]
+      enable = true
+      keepStatic = false
+      auto = true
+
+ ####
+
+# Code config
+  [params.page.code]
+    copy = true
+    # collapse the whole block by default if it has more lines than this
+    maxShownLines = 10
+    lineNos = false
+    wrap = false
+  [params.page.code.render]
+    # whether to render goat diagrams in code blocks
+    goat = true
+    # whether to render mermaid diagrams in code blocks
+    mermaid = true
+  [params.page.mermaid]
+    # renderer of the mermaid code blocks and shortcodes ["pele", "mermaid"]
+    # "pele": the lightweight Pele renderer, colors follow the theme without re-rendering,
+    # but its layout differs from Mermaid and it has no HTML labels or click callbacks
+    # "mermaid": the Mermaid library
+    renderer = "pele"
+
+  # #  Music shortcode, which gets platform songs through a Meting API
+  # Note: CSP May need to be configured to allow music to play.
+  #   [params.page.music]
+  #     # Meting API URL, supports :server, :type, :id, :auth and :r placeholders
+  #     api = "https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&r=:r"
+
+
+# Security config
+[params.security]
+  referrerPolicy = "strict-origin-when-cross-origin"
+  mermaidSecurityLevel = "strict"
+
+[params.security.contentSecurityPolicy]
+  default-src = ["'self'"]
+  script-src = ["'self'", "'unsafe-inline'", "https://giscus.app", "https://gc.zgo.at"]
+  style-src = ["'self'", "'unsafe-inline'"]
+  img-src = ["'self'", "data:"]
+  font-src = ["'self'", "data:"]
+  connect-src = ["'self'"]
+  frame-src = ["https://giscus.app"]
+  object-src = ["'none'"]
+  base-uri = ["'self'"]
+  form-action = ["'self'"]
+  upgrade-insecure-requests = true
+
+
+# Cookie consent config
+  [params.cookieconsent]
+    enable = true
+    mode = "notice"
+    expires = 90
+
+# TODO: SEO Settings

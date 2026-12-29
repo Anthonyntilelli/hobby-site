@@ -1,0 +1,9 @@
+{
+  "frontMatter": "^\\+\\+\\+[^\\r\\n]*\\r?\\n[^]*?\\r?\\n\\+\\+\\+[^\\r\\n]*(\\r?\\n|$)",
+  "config": {
+    "default": true,
+    "MD013": false,
+    "MD025": false,
+    "MD033": false
+  }
+}

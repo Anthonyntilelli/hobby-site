@@ -2,7 +2,14 @@
 
 Common commands to remember
 
-## uv Package Manager
+## Git
+
+```bash
+# Clean git and remove untracked
+git clean -fdx
+```
+
+## UV Package Manager
 
 ```bash
 # Check uv version
@@ -12,7 +19,7 @@ uv --version
 uv self update
 ```
 
-## Pre-commit Hooks
+## Pre-Commit Hooks
 
 ```bash
 # Run pre-commit on all files
@@ -31,31 +38,9 @@ pre-commit install
 git commit --no-verify
 ```
 
-## Docker Development
-
-```bash
-# Build image with specific tag
-docker build -t local/hobby:latest .
-
-# Run container with interactive shell
-docker run -it --rm local/hobby bash
-
-# Run with volume mount for local code
-docker run -it --rm -v "$(pwd)/code:/workspace/code" local/hobby bash
-
-# View Docker logs
-docker logs container_id
-
-# Remove unused Docker images
-docker image prune
-```
-
 ## PKI and Certificates
 
 ```bash
-# Generate password hash for sysadmin user
-mkpasswd --method=SHA-512 --rounds=500000
-
 # View certificate details
 openssl x509 -in cert.pem -text -noout
 
@@ -66,9 +51,22 @@ openssl verify -CAfile path/to/ca.cert.pem cert.pem
 openssl x509 -enddate -noout -in cert.pem
 ```
 
-## SSH and Key Management
+## OpenSSH
 
 ```bash
+# Scan for ssh key on server
 ssh-keyscan node.example.me >> ~/.ssh/known_hosts
-ssh-copy-id -i ~/.ssh/show_key.pub sysadmin@hostname_or_ip
+
+# Copy SSh public key to other server's authorized_keys files
+ssh-copy-id -i ~/.ssh/show_key.pub user@hostname_or_ip
+```
+
+## Hugo
+
+```bash
+# Run test server (-D for drafts)
+hugo server -D --gc --source site --destination "/tmp/hugo-build.$RANDOM"
+
+# Run smoke test
+hugo --source site -D --gc --destination "/tmp/hugo-build.$RANDOM"
 ```

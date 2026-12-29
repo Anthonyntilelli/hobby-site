@@ -11,28 +11,26 @@ RUN apt-get update && apt-get install -y locales && rm -rf /var/lib/apt/lists/* 
 ENV LANG=en_US.utf8
 
 # Install Tools
-# gpg        -> Needed for signed commits
-# libatomic1 -> Needed for pre-commit markdownlint-cli2
-# jpegoptim  -> Needed for pre-commit image optimization
-# optipng    -> Needed for pre-commit image optimization
+# gpg          -> Needed for signed commits
+# libatomic1   -> Needed for pre-commit markdownlint-cli2
 RUN apt-get update && apt-get install -y --no-install-recommends \
     gpg \
     libatomic1 \
-    jpegoptim \
-    optipng \
     git \
     wget \
     sudo \
     vim \
+    openssh-client \
+    golang \
     bash-completion \
     ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
-# Install hugo v0.173.1
-RUN wget https://github.com/gohugoio/hugo/releases/download/v0.173.1/hugo_0.173.1_linux-amd64.deb && \
-    echo 'b3e0fe7eb335d543c22eda01a6c47d8feacf014747f44259fb77aab12d4f1125  hugo_0.173.1_linux-amd64.deb' | sha256sum --check && \
-    apt-get install -y ./hugo_0.173.1_linux-amd64.deb && \
-    rm hugo_0.173.1_linux-amd64.deb
+# Install hugo v0.173.2
+RUN wget https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_0.173.2_linux-amd64.deb && \
+    echo '4d0bbdb7f0ba1a5909964089bd7b610e351005e9a153034be3be644cba34c9c6  hugo_0.173.2_linux-amd64.deb' | sha256sum --check && \
+    apt-get install -y ./hugo_0.173.2_linux-amd64.deb && \
+    rm hugo_0.173.2_linux-amd64.deb
 
 # Switch to vscode user for uv and tools installation
 RUN useradd -ms /bin/bash vscode && \
@@ -49,4 +47,5 @@ RUN /home/vscode/.local/bin/uv tool install pre-commit && \
     /home/vscode/.local/bin/uv generate-shell-completion bash >> ~/.bashrc && \
     /home/vscode/.local/bin/uvx --generate-shell-completion bash >> ~/.bashrc && \
     /home/vscode/.local/bin/uv tool install detect-secrets && \
+    /home/vscode/.local/bin/uv tool install harper-cli && \
     /home/vscode/.local/bin/uv cache clean

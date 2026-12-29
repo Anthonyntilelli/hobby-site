@@ -1,5 +1,6 @@
 ---
 minimum_pre_commit_version: 4.7.0
+default_install_hook_types: [pre-commit, pre-push, commit-msg]
 repos:
 - repo: https://github.com/pre-commit/pre-commit-hooks
   rev: v6.0.0
@@ -15,7 +16,7 @@ repos:
   - id: end-of-file-fixer
   - id: no-commit-to-branch
   - id: trailing-whitespace
-  # - id: forbid-new-submodules # <--Uncomment once them is installed in the repo
+  - id: forbid-submodules
 
 - repo: https://github.com/Yelp/detect-secrets
   rev: v1.5.0
@@ -23,126 +24,45 @@ repos:
   - id: detect-secrets
     args: ['--baseline', '.secrets.baseline']
 
+- repo: local
+  hooks:
+    - id: image-metadata-warning
+      name: Image metadata management (not implemented)
+      entry: bash -c 'echo "Warning image meta-data management tool not implemented yet" >&2'
+      language: system
+      always_run: true          # run even when no files matched
+      pass_filenames: false     # no point appending file paths to echo
+      verbose: true             # show output even though the hook passes
+
 - repo: https://github.com/DavidAnson/markdownlint-cli2
   rev: v0.25.0
   hooks:
   - id: markdownlint-cli2
     stages: [pre-push]
 
+- repo: https://github.com/crate-ci/typos
+  rev: v1.53.0
+  hooks:
+    - id: typos
+      args: []
+      stages: [commit-msg, pre-commit]
+
 - repo: local
   hooks:
-    - id: hugo-lint
-      name: Hugo Lint
-      entry: hugo
-      args: ["-D", "--gc", "--minify"]
+    - id: harper
+      name: Harper (Basic Grammar and Spelling Check)
+      entry: harper lint --user-dict-path .harper_words.txt
+      language: system
+      pass_filenames: true
+      types_or: [markdown, plain-text, rst]
+      files: \.(md|mdx|txt|rst)$
+      stages: [pre-push]
+
+- repo: local
+  hooks:
+    - id: fail
+      name: fail push test
+      entry: /sbin/nologin
       language: system
       pass_filenames: false
-
-- repo: local
-  hooks:
-    - id: check-frontmatter
-      name: Check Frontmatter
-      entry: python
-      language: system
-      files: ^content/.*\.md$
-      args:
-        - -c
-        - |
-          import sys
-          import yaml
-          import frontmatter
-
-          def validate_frontmatter(file_path):
-              try:
-                  post = frontmatter.load(file_path)
-                  required_fields = ['title', 'date', 'description']
-                  for field in required_fields:
-                      if field not in post.metadata:
-                          print(f"Missing required field: {field}")
-                          return 1
-                  return 0
-              except Exception as e:
-                  print(f"Error processing {file_path}: {str(e)}")
-                  return 1
-
-          exit(validate_frontmatter(sys.argv[1]))
-
-- repo: local
-  hooks:
-    - id: check-links
-      name: Check Internal Links
-      entry: python
-      language: system
-      files: ^content/.*\.md$
-      args:
-        - -c
-        - |
-          import re
-          import sys
-
-          def check_links(file_path):
-              with open(file_path, 'r') as f:
-                  content = f.read()
-
-              internal_links = re.findall(r'\[.*?\]\(((?!http).*?)\)', content)
-              errors = []
-
-              for link in internal_links:
-                  if not os.path.exists(os.path.join('content', link.lstrip('/'))):
-                      errors.append(f"Broken internal link: {link}")
-
-              if errors:
-                  print("\n".join(errors))
-                  return 1
-              return 0
-
-          exit(check_links(sys.argv[1]))
-
-- repo: local
-  hooks:
-    - id: optimize-images
-      name: Optimize Images
-      entry: bash
-      language: system
-      files: \.(jpg|jpeg|png|gif)$
-      args:
-        - -c
-        - |
-          for file in "$@"; do
-            if [[ "$file" =~ \.(jpg|jpeg)$ ]]; then
-              jpegoptim --strip-all --max=85 "$file"
-            elif [[ "$file" =~ \.png$ ]]; then
-              optipng -o5 "$file"
-            fi
-          done
-
-- repo: local
-  hooks:
-    - id: check-content-quality
-      name: Content Quality Check
-      entry: python
-      language: system
-      files: ^content/.*\.md$
-      args:
-        - -c
-        - |
-          import sys
-          import re
-
-          def check_quality(file_path):
-              with open(file_path, 'r') as f:
-                  content = f.read()
-
-              checks = {
-                  'min_length': len(content) > 500,
-                  'has_headings': bool(re.search(r'^##\s', content, re.M)),
-                  'has_code_blocks': '```' in content
-              }
-
-              failed = [k for k, v in checks.items() if not v]
-              if failed:
-                  print(f"Failed checks: {', '.join(failed)}")
-                  return 1
-              return 0
-
-          exit(check_quality(sys.argv[1]))
+      stages: [pre-push]
