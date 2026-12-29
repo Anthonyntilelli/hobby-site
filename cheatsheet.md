@@ -41,9 +41,6 @@ git commit --no-verify
 ## PKI and Certificates
 
 ```bash
-# Generate password hash for sysadmin user
-mkpasswd --method=SHA-512 --rounds=500000
-
 # View certificate details
 openssl x509 -in cert.pem -text -noout
 
@@ -57,15 +54,18 @@ openssl x509 -enddate -noout -in cert.pem
 ## OpenSSH
 
 ```bash
+# Scan for ssh key on server
 ssh-keyscan node.example.me >> ~/.ssh/known_hosts
-ssh-copy-id -i ~/.ssh/show_key.pub sysadmin@hostname_or_ip
+
+# Copy SSh public key to other server's authorized_keys files
+ssh-copy-id -i ~/.ssh/show_key.pub user@hostname_or_ip
 ```
 
 ## Hugo
 
 ```bash
 # Run test server (-D for drafts)
-hugo server -D --gc  -s, --source site --destination "/tmp/hugo-build.$RANDOM"
+hugo server -D --gc --source site --destination "/tmp/hugo-build.$RANDOM"
 
 # Run smoke test
 hugo --source site -D --gc --destination "/tmp/hugo-build.$RANDOM"

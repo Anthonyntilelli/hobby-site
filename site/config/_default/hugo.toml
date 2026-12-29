@@ -1,4 +1,4 @@
-baseURL = 'hobby.tilelli.me/'
+baseURL = 'https://hobby.tilelli.me/'
 locale = 'en-us'
 label = "English"
 hasCJKLanguage = false # whether to include Chinese/Japanese/Korean
@@ -8,6 +8,10 @@ enableRobotsTXT = true
 enableGitInfo = true
 enableEmoji = true
 theme = "github.com/dillonzq/LoveIt"
+[module]
+  [[module.imports]]
+    path = 'github.com/dillonzq/LoveIt'
+    version = 'v0.4.5'
 
 # Pagination config
 [pagination]

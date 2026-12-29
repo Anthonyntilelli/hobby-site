@@ -4,7 +4,6 @@ set -e
 # Install pre-commit hooks
 if [ -f ".pre-commit-config.yaml" ]; then
   echo "=== Installing pre-commit hooks =="
-  mkdir -p .git/hooks/scripts
   pre-commit autoupdate
   pre-commit install --install-hooks
 else

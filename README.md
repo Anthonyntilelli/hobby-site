@@ -14,7 +14,7 @@ Hugo based website for Hobbies using GitHub pages.
 
 ## Description
 
-A Hugo bases hobby site, that is hosted on GitHub pages on [hobby.Tilelli.me](hobby.Tilelli.me).
+A Hugo bases hobby site, that is hosted on GitHub pages on [hobby.Tilelli.me](https://hobby.Tilelli.me).
 Site will explore various hobbies, such as Skiing, improv, technology and camera/photo.
 The site is designed as a process journal, not a portfolio and not a brand site.
 Comment section is powered by Giscus.
@@ -31,11 +31,13 @@ GitHub pages is not active yet.
 
 The code in this repository is licensed under the
 Apache License, Version 2.0 (see LICENSE).
-All written content, photographs, and video on hobby.Tilelli.me are
-copyrighted by "2026 Anthony Tilelli" are not covered by that
-license, and are all rights reserved.
+All written content by me would be "CC-BY-4.0".
+All photographs, and video on hobby.Tilelli.me are copyrighted by
+"© Anthony Tilelli All right reserved", until, I can better
+understand the legal requirements of the kind of content.
 
 I will attempt to make appropriate copyrights making in each document.
+Please check the "SPDX" when possible.
 
 ## Secrets
 

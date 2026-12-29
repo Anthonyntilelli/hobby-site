@@ -1,6 +1,7 @@
 +++
 # SPDX-FileCopyrightText: 2027 Anthony Tilelli
 # SPDX-License-Identifier: "CC-BY-4.0"
+# Use "LicenseRef-AllRightsReserved" for copyright
 date = '{{ .Date }}'
 draft = true
 title = '{{ replace .File.ContentBaseName "-" " " | title }}'
