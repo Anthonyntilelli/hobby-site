@@ -9,3 +9,4 @@ LF
 markdownlint
 cli2
 OpenSSH
+SPDX
