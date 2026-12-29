@@ -64,9 +64,8 @@ ssh-copy-id -i ~/.ssh/show_key.pub sysadmin@hostname_or_ip
 ## Hugo
 
 ```bash
-
 # Run test server (-D for drafts)
-hugo server -D --gc  -s, --source site
+hugo server -D --gc  -s, --source site --destination "/tmp/hugo-build.$RANDOM"
 
 # Run smoke test
 hugo --source site -D --gc --destination "/tmp/hugo-build.$RANDOM"
