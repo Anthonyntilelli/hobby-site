@@ -47,4 +47,5 @@ RUN /home/vscode/.local/bin/uv tool install pre-commit && \
     /home/vscode/.local/bin/uv generate-shell-completion bash >> ~/.bashrc && \
     /home/vscode/.local/bin/uvx --generate-shell-completion bash >> ~/.bashrc && \
     /home/vscode/.local/bin/uv tool install detect-secrets && \
+    /home/vscode/.local/bin/uv tool install harper-cli && \
     /home/vscode/.local/bin/uv cache clean
