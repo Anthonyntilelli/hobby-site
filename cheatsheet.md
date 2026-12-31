@@ -69,4 +69,7 @@ hugo server -D --gc --source site --destination "/tmp/hugo-build.$RANDOM"
 
 # Run smoke test
 hugo --source site -D --gc --destination "/tmp/hugo-build.$RANDOM"
+
+# Update theme using hugo modules (need to update ./site/config/_default/hugo.toml)
+hugo mod get github.com/dillonzq/LoveIt@latest
 ```

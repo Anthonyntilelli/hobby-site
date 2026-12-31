@@ -7,6 +7,7 @@ copyright = "© 2027 Anthony Tilelli"
 enableRobotsTXT = true
 enableGitInfo = true
 enableEmoji = true
+# theme = "github.com/dillonzq/LoveIt" # ,- Unpinned version
 [module]
   [[module.imports]]
     path = 'github.com/dillonzq/LoveIt'
