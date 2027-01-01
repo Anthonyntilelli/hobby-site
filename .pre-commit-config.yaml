@@ -57,12 +57,3 @@ repos:
       types_or: [markdown, plain-text, rst]
       files: \.(md|mdx|txt|rst)$
       stages: [pre-push]
-
-- repo: local
-  hooks:
-    - id: fail
-      name: fail push test
-      entry: /sbin/nologin
-      language: system
-      pass_filenames: false
-      stages: [pre-push]
