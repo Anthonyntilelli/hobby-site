@@ -51,7 +51,7 @@ repos:
   hooks:
     - id: harper
       name: Harper (Basic Grammar and Spelling Check)
-      entry: harper lint --user-dict-path .harper_words.txt
+      entry: uvx --from harper-cli harper lint --user-dict-path .harper_words.txt
       language: system
       pass_filenames: true
       types_or: [markdown, plain-text, rst]

@@ -1,0 +1,35 @@
+name: Text Validation
+
+on:
+  pull_request:
+    branches: [ $default-branch ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: DavidAnson/markdownlint-cli2-action@v25
+        with:
+          globs: '**/*.md'
+
+      - name: Install harper-cli
+        run: |
+          curl -fsSL -o harper.tar.gz \
+            https://github.com/Automattic/harper/releases/download/v3.5.0/harper-cli-aarch64-unknown-linux-gnu.tar.gz
+          echo "f14e04b5c3167911d86e417d576c13d06cd752773fa0d6d26dfc532d16af6b56  harper.tar.gz" | sha256sum -c -
+          tar -xzf harper.tar.gz
+          sudo install -m 0755 harper-cli /usr/local/bin/
+
+      - name: Grammar and Spelling Check (harper)
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          git fetch --no-tags --depth=1 origin "+refs/heads/$BASE:refs/remotes/origin/$BASE"
+          files=$(git diff --name-only --diff-filter=ACM "origin/$BASE" HEAD -- '*.md')
+          [ -z "$files" ] && { echo "No markdown changed"; exit 0; }
+          harper-cli lint --user-dict-path .harper_words.txt --format compact --quiet $files
+
+# TODO: CONTENT METADATA CHECKS Correct content metadata is present

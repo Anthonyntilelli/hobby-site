@@ -1,0 +1,27 @@
+name: Image Validation
+
+on:
+  pull_request:
+    branches: [ $default-branch ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Image Metadata Validation
+        run: echo "::warning title=Placeholder::Image metadata validation is not implemented yet."
+
+      - name: Image Size Validation
+        run: echo "::warning title=Placeholder::Image size validation is not implemented yet."
+
+      - name: Image Format Validation
+        run: echo "::warning title=Placeholder::Image format validation is not implemented yet."
+
+      - name: Image Accessibility Validation
+        run: echo "::warning title=Placeholder::Image accessibility validation is not implemented yet."
+
+      - name: Image Optimization Validation
+        run: echo "::warning title=Placeholder::Image optimization validation is not implemented yet."
